@@ -263,6 +263,7 @@ window.addEventListener('pagehide',flush);
 var noteCount=10,PAGES=[];
 function buildPages(){
   var P=[];
+  P.push({id:'cv',type:'cv',label:'표지 · 2027',sec:'yn'});
   P.push({id:'yn1',type:'yn',half:0,label:'이얼리노트 1/2',sec:'yn'});
   P.push({id:'yn2',type:'yn',half:1,label:'이얼리노트 2/2',sec:'yn'});
   P.push({id:'yp1',type:'yp',half:0,label:'이얼리플랜 1/2',sec:'yp'});
@@ -287,6 +288,9 @@ function miniCal(y,m){
     var col=k%7,c='#262626',bg='transparent';if(col==5){c='#4C74B8';bg='#E6ECF7';}if(col==6||HOL[y+'-'+(m+1)+'-'+d]){c='#C65A4B';bg='#F7E6E2';}if(LV(y+'-'+(m+1)+'-'+d)){c='#4F8A4B';bg='#DCEBD2';}
     s+='<div style="height:13px;line-height:13px;text-align:center;font-size:8px;color:'+c+';background:'+bg+'">'+d+'</div>';}
   return s+'</div>';
+}
+function pgCV(){
+  return '<div style="position:absolute;left:0;right:0;top:318px;text-align:center;font-family:var(--px);font-size:88px;line-height:88px;letter-spacing:.02em;color:#262626">2027</div>';
 }
 function pgYN(half){
   var s='<div style="position:absolute;left:16px;right:16px;top:26px;height:56px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:8px"><div style="display:flex;align-items:baseline;gap:10px"><span class="serif" style="font-size:28px;line-height:28px">2027</span><span style="font-size:10px;letter-spacing:.22em;color:#5B5A54">YEARLY NOTE</span></div><div style="font-size:10px;color:#6B6A64">기념일 · 버킷리스트 · 목표 &nbsp;<span style="color:#262626">'+(half?'7–12월':'1–6월')+'</span></div></div>';
@@ -356,7 +360,7 @@ function pgW(info,data){
     s+='<div style="border:1px solid #262626;overflow:hidden;background:'+bg+'"><div class="'+cls+'" style="display:flex;align-items:baseline;gap:4px;height:18px;padding:3px 6px 0;background-color:'+hb+';border-bottom:1px solid '+hbd+'"><span style="font-size:10px;line-height:14px;color:'+fg+'">'+(dt.getDate()==1?(dt.getMonth()+1)+'/1':dt.getDate())+'</span><span style="font-size:8px;color:'+fg+'">'+KO[i]+'</span><span style="font-size:8px;color:#C65A4B;margin-left:auto">'+(hol||'')+'</span></div><div style="height:164px;overflow:hidden">'+dl(8,22)+'</div></div>';
   }
   s+='<div style="overflow:hidden"><div style="display:flex;align-items:center;height:18px;padding:3px 6px 0;background:#DEDCD4;font-size:8px;letter-spacing:.22em;color:#5B5A54">MEMO</div><div style="height:166px;overflow:hidden">';
-  for(var j=0;j<7;j++)s+='<div data-act="memo" data-i="'+j+'" style="display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;border-bottom:1px dotted #9C9A92">'+chk(!!data.memo[j])+'</div>';
+  for(var j=0;j<7;j++)s+='<div style="height:22px;border-bottom:1px dotted #9C9A92"><span data-act="memo" data-i="'+j+'" style="display:flex;align-items:center;height:21px;width:26px;padding-left:6px">'+chk(!!data.memo[j])+'</span></div>';
   s+='<div style="height:22px;border-bottom:1px dotted #9C9A92"></div></div></div></div>';
   s+='<div style="position:absolute;right:10px;top:6px;height:34px;display:flex;gap:1px;align-items:flex-end">';
   for(var t=-1;t<12;t++){var ty=t<0?2026:2027,tm=t<0?11:t,on=(wi.y===ty&&wi.m===tm);s+='<div data-act="wtab" data-y="'+ty+'" data-m="'+tm+'" style="width:16px;height:34px;display:flex;align-items:flex-end"><div style="'+mtab(on)+'">'+(t<0?'<span style="display:block;font-size:5px;line-height:7px;margin-top:3px">’26</span><span style="display:block;line-height:9px">12</span>':(t+1))+'</div></div>';}
@@ -380,7 +384,7 @@ function pgN(info,data){
   return '<div style="position:absolute;left:16px;right:16px;top:18px;height:26px;display:flex;align-items:flex-end;justify-content:space-between;background:#262626;padding:0 8px 5px;color:#F2F0EA"><span style="font-size:8px;letter-spacing:.22em">NOTE &nbsp;'+info.n+' / '+info.total+'</span><span style="font-size:9px;letter-spacing:.1em;color:#B5B3AB">20&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.</span></div>'+body;
 }
 function pageHTML(info,data){
-  switch(info.type){case 'yn':return pgYN(info.half);case 'yp':return pgYP(info.half);case 'm':return pgM(info.y,info.m,data);case 'w':return pgW(info,data);default:return pgN(info,data);}
+  switch(info.type){case 'cv':return pgCV();case 'yn':return pgYN(info.half);case 'yp':return pgYP(info.half);case 'm':return pgM(info.y,info.m,data);case 'w':return pgW(info,data);default:return pgN(info,data);}
 }
 
 /* ---------- 뷰/슬롯/줌 ---------- */
@@ -701,7 +705,7 @@ function tbEl(sl,t){
   return el;
 }
 function applyTA(ed,t){ed.style.color=t.c;ed.style.fontSize=(t.s*(FONTS[t.f||0].sc||1))+'px';ed.style.lineHeight='1.45';ed.style.fontFamily=FONTS[t.f||0].f;ed.style.wordSpacing=FONTS[t.f||0].ws||'normal';ed.style.fontWeight=t.b?'700':'400';ed.style.fontStyle=t.i?'italic':'normal';ed.style.textDecoration=((t.u?'underline ':'')+(isDone(ed._sl,t)?'line-through':'')).trim()||'none';}
-function isDone(sl,t){return !!(sl&&t.td&&t.td.charAt(0)==='r'&&sl.data.todo&&sl.data.todo[t.td.slice(1)]);}
+function isDone(sl,t){if(!sl||!t.td)return false;var c=t.td.charAt(0);return !!((c==='r'&&sl.data.todo&&sl.data.todo[t.td.slice(1)])||(c==='m'&&sl.data.memo&&sl.data.memo[t.td.slice(1)]));}
 function removeText(sl,t){var i=sl.data.texts.indexOf(t);if(i>=0){sl.data.texts.splice(i,1);markDirty(sl.info.id);}var el=sl.txts.querySelector('[data-id="'+t.id+'"]');if(el)el.remove();}
 function addText(sl,x,y){
   var w=PW-x-22;if(w<120){x=PW-142;w=120;}
@@ -822,7 +826,7 @@ function doAct(el){
   else if(a==='chk'){if(d.checks[k])delete d.checks[k];else d.checks[k]=1;refreshBg(sl);markDirty(sl.info.id);}
   else if(a==='slp'){if(!d.sleep)d.sleep={};if(d.sleep[k])delete d.sleep[k];else d.sleep[k]=1;refreshBg(sl);markDirty(sl.info.id);}
   else if(a==='todo'){var ti2=el.dataset.i;d.todo=d.todo||{};if(d.todo[ti2])delete d.todo[ti2];else d.todo[ti2]=1;refreshBg(sl);[].forEach.call(sl.txts.querySelectorAll('.ed'),function(ed){if(ed._t&&ed._t.td)applyTA(ed,ed._t);});markDirty(sl.info.id);}
-  else if(a==='memo'){var i=el.dataset.i;if(d.memo[i])delete d.memo[i];else d.memo[i]=1;refreshBg(sl);markDirty(sl.info.id);}
+  else if(a==='memo'){var i=el.dataset.i;if(d.memo[i])delete d.memo[i];else d.memo[i]=1;refreshBg(sl);[].forEach.call(sl.txts.querySelectorAll('.ed'),function(ed){if(ed._t&&ed._t.td)applyTA(ed,ed._t);});markDirty(sl.info.id);}
   else if(a==='mtab'){goId(el.dataset.id);}
   else if(a==='wtab'){var m=parseInt(el.dataset.m,10),yr=parseInt(el.dataset.y,10);var idx=PAGES.findIndex(function(p){if(p.type!=='w')return false;var w=wkInfo(p.date);return w.m===m&&w.y===yr;});if(idx>=0)showAt(idx);}
 }
@@ -835,6 +839,12 @@ function todoSlot(x,y){
   if(x<16+col*187+26)return null;
   return {key:'r'+(q*12+r),x:16+col*187+26,y:qTop+32+r*28+2,w:145};
 }
+function memoSlot(x,y){
+  var L=197,T0=626;
+  if(x<L||x>380||y<T0||y>=T0+154)return null;
+  var r=Math.floor((y-T0)/22);if(x<L+26)return null;
+  return {key:'m'+r,x:L+26,y:T0+r*22-1,w:153};
+}
 function addTodoText(sl,tk){
   var t={id:uid(),x:tk.x,y:tk.y,w:tk.w,t:'',html:'',c:ST.color,s:ST.textSize,f:ST.font||0,td:tk.key};
   sl.data.texts.push(t);var el=tbEl(sl,t);sl.txts.appendChild(el);markDirty(sl.info.id);
@@ -844,11 +854,11 @@ function handleTap(x,y,gg,allowCreate){
   var sl=S[1];
   if(gg&&gg.wasEd){if(selImg){selImg=null;buildImgs(sl);}setUI(false);return true;}
   var p=probe(x,y),tt=allowCreate&&ST.tool==='text';
-  if(p.imo&&!tt){selectImage(p.imo.id);return true;}
+  if(p.imo&&!tt&&(!gg||gg.type==='touch')){selectImage(p.imo.id);return true;}
   if(p.act){doAct(p.act);return true;}
   if(selImg){selImg=null;buildImgs(sl);}
-  if(allowCreate&&gg&&gg.type==='touch'&&!ST.fingerDraw&&sl.info&&sl.info.type==='n'&&sl.data.bg==='todo'){
-    var tp=toPage(gg,x,y),tk=todoSlot(tp[0],tp[1]);
+  if(allowCreate&&gg&&gg.type==='touch'&&!ST.fingerDraw&&sl.info&&((sl.info.type==='n'&&sl.data.bg==='todo')||sl.info.type==='w')){
+    var tp=toPage(gg,x,y),tk=sl.info.type==='w'?memoSlot(tp[0],tp[1]):todoSlot(tp[0],tp[1]);
     if(tk){
       var ex=sl.data.texts.find(function(t){return t.td===tk.key;});
       if(ex){var ee=sl.txts.querySelector('[data-id="'+ex.id+'"] .ed');if(ee)ee.focus({preventScroll:true});}
@@ -1138,7 +1148,7 @@ function renderSheet(){
   h+='</div>';
   var curId=info.id;
   if(jump.sec==='yn'||jump.sec==='yp'){
-    var p=jump.sec;h+='<div class="lbl"><span>페이지 선택</span></div><div class="grid4" style="grid-template-columns:repeat(2,1fr)"><button class="chip'+(curId===p+'1'?' on':'')+'" data-go="'+p+'1">1/2 · 1–6월</button><button class="chip'+(curId===p+'2'?' on':'')+'" data-go="'+p+'2">2/2 · 7–12월</button></div>';
+    var p=jump.sec;h+='<div class="lbl"><span>페이지 선택</span></div><div class="grid4" style="grid-template-columns:repeat('+(p==='yn'?3:2)+',1fr)">'+(p==='yn'?'<button class="chip'+(curId==='cv'?' on':'')+'" data-go="cv">표지</button>':'')+'<button class="chip'+(curId===p+'1'?' on':'')+'" data-go="'+p+'1">1/2 · 1–6월</button><button class="chip'+(curId===p+'2'?' on':'')+'" data-go="'+p+'2">2/2 · 7–12월</button></div>';
   }else if(jump.sec==='m'||jump.sec==='w'){
     h+='<div class="lbl"><span>월 선택</span></div><div class="grid4">';
     for(var i=0;i<13;i++){var y=2026+Math.floor((11+i)/12),m=(11+i)%12,v=ymVal(y,m),lab=y===2026?'26.12':(m+1)+'월';
